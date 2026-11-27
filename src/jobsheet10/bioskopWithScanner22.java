@@ -8,24 +8,55 @@ public class bioskopWithScanner22 {
         int baris, kolom;
         String nama, pilihan;
         String[][] penonton = new String[4][2];
+        int menu;
 
-        while (true) {
-            System.out.print("Masukkan nama: ");
-            nama = sc.nextLine();
-            System.out.print("Masukkan baris: ");
-            baris = sc.nextInt();
-            System.out.print("Masukkan kolom: ");
-            kolom = sc.nextInt();
+        do {
+            System.out.println("Menu");
+            System.out.println("1. Input data penonton");
+            System.out.println("2. Tampilkan daftar penonton");
+            System.out.println("3. Exit");
+            System.out.print("Pilih menu: ");
+            menu = sc.nextInt();
             sc.nextLine();
-
-            penonton[baris - 1][kolom - 1] = nama;
-
-            System.out.print("Input penonton lainnya? (y/n) : ");
-            pilihan = sc.nextLine();
-
-            if(pilihan.equalsIgnoreCase("n")) {
+                
+            switch (menu) {
+                case 1:
+                    do {
+                        System.out.print("Masukkan nama: ");
+                        nama = sc.nextLine();
+                        System.out.print("Masukkan baris: ");
+                        baris = sc.nextInt();
+                        System.out.print("Masukkan kolom: ");
+                        kolom = sc.nextInt();
+                        sc.nextLine();
+                            
+                        penonton[baris - 1][kolom - 1] = nama;
+                            
+                        System.out.print("Input penonton lainnya? (y/n) : ");
+                        pilihan = sc.nextLine();
+                            
+                        if(pilihan.equalsIgnoreCase("n")) {
+                            break;
+                        }
+                    } while (pilihan.equalsIgnoreCase("y"));
+                    break;
+                        
+                case 2:
+                    System.out.println("Daftar penonton");
+                    for (int i = 0; i < penonton.length; i++) {
+                        System.out.println("Penonton baris kursi ke-" + (i + 1) + " : "+ String.join(", ", penonton[i]));
+                    }
                 break;
+                    
+                case 3:
+                    break;
+                            
+                default:
+                    System.out.println("Pilihan menu tidak valid");
+                    break;
             }
-        }
+            System.out.println("=================================");
+            
+        } while (menu != 3);
     }
 }
