@@ -6,7 +6,7 @@ public class bioskopWithScanner22 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int baris, kolom;
-        String nama, pilihan;
+        String nama, pilihan = "";
         String[][] penonton = new String[4][2];
         int menu;
 
@@ -22,22 +22,24 @@ public class bioskopWithScanner22 {
             switch (menu) {
                 case 1:
                     do {
-                        System.out.print("Masukkan nama: ");
-                        nama = sc.nextLine();
-                        System.out.print("Masukkan baris: ");
-                        baris = sc.nextInt();
-                        System.out.print("Masukkan kolom: ");
-                        kolom = sc.nextInt();
-                        sc.nextLine();
-                            
-                        penonton[baris - 1][kolom - 1] = nama;
-                            
+                      do {
+                          System.out.print("Masukkan nama: ");
+                          nama = sc.nextLine();
+                          System.out.print("Masukkan baris (1-4): ");
+                          baris = sc.nextInt();
+                          System.out.print("Masukkan kolom (1-2): ");
+                          kolom = sc.nextInt();
+                          sc.nextLine();
+  
+                          if(baris >= 1 && baris <= penonton.length && kolom >= 1 && kolom <= penonton[0].length) {
+                              penonton[baris - 1][kolom - 1] = nama;
+                          } else {      
+                              System.out.println("Baris / kolom tidak valid. Input ulang"); 
+                          }
+                      } while (baris < 1 || kolom > penonton[0].length || kolom < 1 || baris > penonton.length);
+
                         System.out.print("Input penonton lainnya? (y/n) : ");
                         pilihan = sc.nextLine();
-                            
-                        if(pilihan.equalsIgnoreCase("n")) {
-                            break;
-                        }
                     } while (pilihan.equalsIgnoreCase("y"));
                     break;
                         
