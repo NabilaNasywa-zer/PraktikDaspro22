@@ -16,6 +16,7 @@ public class bioskopWithScanner22 {
             System.out.println("2. Tampilkan daftar penonton");
             System.out.println("3. Exit");
             System.out.print("Pilih menu: ");
+            boolean terisi;
             menu = sc.nextInt();
             sc.nextLine();
                 
@@ -25,21 +26,31 @@ public class bioskopWithScanner22 {
                       do {
                           System.out.print("Masukkan nama: ");
                           nama = sc.nextLine();
-                          System.out.print("Masukkan baris (1-4): ");
-                          baris = sc.nextInt();
-                          System.out.print("Masukkan kolom (1-2): ");
-                          kolom = sc.nextInt();
-                          sc.nextLine();
-  
-                          if(baris >= 1 && baris <= penonton.length && kolom >= 1 && kolom <= penonton[0].length) {
+                          do {
+                            System.out.print("Masukkan baris (1-4): ");
+                            baris = sc.nextInt();
+                            System.out.print("Masukkan kolom (1-2): ");
+                            kolom = sc.nextInt();
+                            sc.nextLine();
+                            terisi = false;
+
+                            if (penonton[baris - 1][kolom - 1] != null) {
+                                System.out.println("Kursi telah terisi. Silahkan pilih kursi lain");
+                            }else {      
                               penonton[baris - 1][kolom - 1] = nama;
-                          } else {      
-                              System.out.println("Baris / kolom tidak valid. Input ulang"); 
-                          }
+                              terisi = true;
+                            }
+                          } while (!terisi);
+                          
+                        if(baris < 1 || kolom > penonton[0].length || kolom < 1 || baris > penonton.length) {
+                              System.out.println("Baris / kolom tidak valid. Input ulang");
+                        } 
                       } while (baris < 1 || kolom > penonton[0].length || kolom < 1 || baris > penonton.length);
+
 
                         System.out.print("Input penonton lainnya? (y/n) : ");
                         pilihan = sc.nextLine();
+                        System.out.println("=================================");
                     } while (pilihan.equalsIgnoreCase("y"));
                     break;
                         
