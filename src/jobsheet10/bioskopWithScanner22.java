@@ -9,6 +9,7 @@ public class bioskopWithScanner22 {
         String nama, pilihan = "";
         String[][] penonton = new String[4][2];
         int menu;
+        boolean terisi;
 
         do {
             System.out.println("Menu");
@@ -16,7 +17,6 @@ public class bioskopWithScanner22 {
             System.out.println("2. Tampilkan daftar penonton");
             System.out.println("3. Exit");
             System.out.print("Pilih menu: ");
-            boolean terisi;
             menu = sc.nextInt();
             sc.nextLine();
                 
@@ -57,9 +57,13 @@ public class bioskopWithScanner22 {
                 case 2:
                     System.out.println("Daftar penonton");
                     for (int i = 0; i < penonton.length; i++) {
-                        System.out.println("Penonton baris kursi ke-" + (i + 1) + " : "+ String.join(", ", penonton[i]));
+                         if (penonton[i] == null) continue;
+                        for (int j = 0; j < penonton[i].length; j++) {
+                            if (penonton[i][j] == null) penonton[i][j] = "***";
+                        }
+                        System.out.println("Penonton baris kursi ke-" + (i + 1) + ": "+ String.join(", ", penonton[i]));
                     }
-                break;
+                    break;
                     
                 case 3:
                     break;
