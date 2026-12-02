@@ -37,13 +37,13 @@ public class tugas1_22 {
             }
             System.out.println("\tPertanyaan " + (j + 1) + ": " + rataPertanyaan / data.length);
         }
-        int rataSemua = 0;
+        double rataSemua = 0;
         for (int i = 0; i < data.length; i++) {
             for (int j = 0; j < data[i].length; j++) {
                 rataSemua += data[i][j];
             }
         }
-        double rataKeseluruhan = (double) rataSemua / (data.length * data[0].length);
+        double rataKeseluruhan = rataSemua / (data.length * data[0].length);
         System.out.println("Rata-rata keseluruhan: " + rataKeseluruhan);
     }
 }
