@@ -16,8 +16,13 @@ public class siakad22 {
         for (int i = 0; i < nilai.length; i++) {
             System.out.println("Input nilai mahasiswa ke-" + (i + 1));
             for (int j = 0; j < nilai[i].length; j++) {
-                System.out.print("Nilai mata kuliah " + (j + 1) + ": ");
-                nilai[i][j] = sc.nextInt();
+                do {
+                    System.out.print("Nilai mata kuliah " + (j + 1) + ": ");
+                    nilai[i][j] = sc.nextInt();
+                    if (nilai[i][j] < 1 || nilai[i][j] > 100) {
+                        System.out.println("Rentang nilai 0 - 100. Silahkan input ulang!");
+                    }
+                } while (nilai[i][j] < 1 || nilai[i][j] > 100);
             }
         }
         System.out.println("\n=================================================");
@@ -29,8 +34,8 @@ public class siakad22 {
             for (int i = 0; i < nilai.length; i++) {
                 totalPermatkul += nilai[i][j];
             }
-            System.out.println("Mata kuliah " + (j + 1) + ": " + totalPermatkul/nilai.length);
+            System.out.println("Mata kuliah " + (j + 1) + ": " + totalPermatkul / nilai.length);
         }
     }
-    
+
 }
