@@ -1,10 +1,13 @@
 package jobsheet12;
 
+import java.util.Scanner;
+
 public class kafe22 {
-    public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
+
+    public static void Menu(String namaPelanggan, String isMember, int jamKunjung) {
         System.out.println("Selamat datang. " + namaPelanggan + "!");
 
-        if (isMember) {
+        if (isMember.equalsIgnoreCase("y")) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
         }
 
@@ -24,8 +27,20 @@ public class kafe22 {
     }
 
     public static void main(String[] args) {
-        Menu("Andi", true, 15);
+        Scanner zer = new Scanner(System.in);
+
+        System.out.print("Masukkan nama pelanggan: ");
+        String nama = zer.nextLine();
+
+        System.out.print("Apakah pelanggan adalah member? (y/t): ");
+        String isMember = zer.nextLine();
+
+        System.out.print("Masukkan jam kunjung: ");
+        int jam = zer.nextInt();
+        
+        Menu(nama, isMember, jam);
+
+        // Menu("Andi", true, 15);
     }
-    
+
 }
-    
