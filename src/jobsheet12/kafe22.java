@@ -36,6 +36,7 @@ public class kafe22 {
     public static void main(String[] args) {
         Scanner zer = new Scanner(System.in);
         // Menu("Andi", true, 15);
+        int pilihanMenu;
 
         System.out.print("Masukkan nama pelanggan: ");
         String nama = zer.nextLine();
@@ -47,14 +48,21 @@ public class kafe22 {
         int jam = zer.nextInt();
 
         Menu(nama, isMember, jam);
+        
+        int totalBayar = 0;
+        while (true) {
+            System.out.print("\nMasukkan nomer menu yang ingin anda pesan : ");
+            pilihanMenu = zer.nextInt();
 
-        System.out.print("\nMasukkan nomer menu yang ingin anda pesan: ");
-        int pilihanMenu = zer.nextInt();
+            if (pilihanMenu == 0) {
+                break;
+            }
+            System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+            int banyakItem = zer.nextInt();
+    
+            totalBayar += hitungTotalHarga22( pilihanMenu, banyakItem);
+        }
 
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = zer.nextInt();
-
-        int totalBayar = hitungTotalHarga22(pilihanMenu, banyakItem);
         System.out.println("Total harga untuk pesanan Anda: Rp. " + totalBayar);
 
     }
