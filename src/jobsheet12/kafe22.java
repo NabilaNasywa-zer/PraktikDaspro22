@@ -57,6 +57,10 @@ public class kafe22 {
             if (pilihanMenu == 0) {
                 break;
             }
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+                continue;
+            }
             System.out.print("Masukkan jumlah item yang ingin dipesan: ");
             int banyakItem = zer.nextInt();
     
