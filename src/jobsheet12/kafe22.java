@@ -32,7 +32,8 @@ public class kafe22 {
         int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
         return hargaTotal;
     }
-    static double hitungDiskon (int total, String kodePromo, boolean isMember) {
+
+    static double hitungDiskon(int total, String kodePromo, boolean isMember) {
         double diskon;
         if (kodePromo.equals("DISKON50")) {
             diskon = 0.5;
@@ -41,7 +42,7 @@ public class kafe22 {
         } else {
             System.out.println("Kode promo invalid");
             diskon = 0;
-        } 
+        }
 
         double diskonMem = 0;
         if (isMember) {
@@ -59,20 +60,19 @@ public class kafe22 {
         Scanner zer = new Scanner(System.in);
         // Menu("Andi", true, 15);
         int pilihanMenu;
-        
+
         System.out.print("Masukkan nama pelanggan: ");
         String nama = zer.nextLine();
-        
+
         System.out.print("Apakah pelanggan adalah member? (y/t): ");
         String isMember = zer.nextLine();
-        
+
         System.out.print("Masukkan jam kunjung: ");
         int jam = zer.nextInt();
-        
+
         System.out.println("===============================================");
         Menu(nama, isMember, jam);
 
-        
         int total = 0;
         while (true) {
             System.out.print("\nMasukkan nomer menu yang ingin anda pesan : ");
@@ -87,22 +87,25 @@ public class kafe22 {
             }
             System.out.print("Masukkan jumlah item yang ingin dipesan: ");
             int banyakItem = zer.nextInt();
-    
-            total += hitungTotalHarga22( pilihanMenu, banyakItem);
+
+            total += hitungTotalHarga22(pilihanMenu, banyakItem);
         }
         System.out.println("===============================================");
-        
+
         System.out.println("Total harga untuk pesanan Anda: Rp. " + total);
-        
+
         System.out.println("===============================================");
         
         zer.nextLine();
         System.out.print("Masukkan kode promo : ");
         String kodePromo = zer.nextLine();
         
-        double denganDiskon = hitungDiskon(total, kodePromo, isMember.equals(isMember));
+        double denganDiskon = hitungDiskon(total, kodePromo, isMember.equalsIgnoreCase("y"));
+        double besarDiskon = total - denganDiskon;
 
-        System.out.println("Harga diskon dengan kode promo : Rp. " + denganDiskon);
+        System.out.println("Total harga       : Rp. " + total);
+        System.out.println("Besar diskon      : Rp. " + besarDiskon);
+        System.out.println("Total yang dibayar: Rp. " + denganDiskon);
 
     }
 
