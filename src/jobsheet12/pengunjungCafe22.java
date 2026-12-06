@@ -15,5 +15,7 @@ public class pengunjungCafe22 {
         daftarPengunjung("Ali", "Budi", "Citra");
         daftarPengunjung("Andi");
         daftarPengunjung("Doni", "Eti", "Fahmi", "Galih");
+        String[] Tamu = {"Ali", "Budi", "Citra"};
+        daftarPengunjung(Tamu); 
     }
 }
