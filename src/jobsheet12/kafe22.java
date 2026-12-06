@@ -32,9 +32,25 @@ public class kafe22 {
         int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
         return hargaTotal;
     }
+    static double hitungDiskon (int total, String kodePromo, boolean isMember) {
+        double diskon;
+        if (kodePromo.equals("DISKON50")) {
+            diskon = 0.5;
+        } else if (kodePromo.equals("DISKON30")) {
+            diskon = 0.3;
+        } else {
+            System.out.println("Kode promo invalid");
+            diskon = 0;
+        } 
+
+        double totalBayar = total - (total * diskon);
+
+        return totalBayar;
+    }
 
     public static void main(String[] args) {
         Scanner zer = new Scanner(System.in);
+        Scanner zerS = new Scanner(System.in);
         // Menu("Andi", true, 15);
         int pilihanMenu;
 
@@ -49,7 +65,7 @@ public class kafe22 {
 
         Menu(nama, isMember, jam);
         
-        int totalBayar = 0;
+        int total = 0;
         while (true) {
             System.out.print("\nMasukkan nomer menu yang ingin anda pesan : ");
             pilihanMenu = zer.nextInt();
@@ -64,11 +80,20 @@ public class kafe22 {
             System.out.print("Masukkan jumlah item yang ingin dipesan: ");
             int banyakItem = zer.nextInt();
     
-            totalBayar += hitungTotalHarga22( pilihanMenu, banyakItem);
+            total += hitungTotalHarga22( pilihanMenu, banyakItem);
         }
+        System.out.println("===========================");
+        
+        System.out.println("Total harga untuk pesanan Anda: Rp. " + total);
+        
+        System.out.println("===========================");
+        
+        System.out.print("Masukkan kode promo : ");
+        String kodePromo = zerS.nextLine();
+        
+        double denganDiskon = hitungDiskon(total, kodePromo, false);
 
-        System.out.println("Total harga untuk pesanan Anda: Rp. " + totalBayar);
-
+        System.out.println("Harga diskon dengan kode promo : Rp. " + denganDiskon);
     }
 
 }
