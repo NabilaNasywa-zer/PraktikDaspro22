@@ -1,8 +1,8 @@
 package jobsheet12;
 
 public class pengunjungCafe22 {
-    static void daftarPengunjung (String... namaPengunjung) {
-        System.out.println("Daftar Nama Pengunjung: ");
+    static void daftarPengunjung (int nomorMeja, String... namaPengunjung) {
+        System.out.println("Daftar Nama Pengunjung nomor meja " + nomorMeja +  ": ");
         // for (int i = 0; i < namaPengunjung.length; i++) {
         //     System.out.println(". " + namaPengunjung[i]);
         // }
@@ -12,10 +12,10 @@ public class pengunjungCafe22 {
     }
 
     public static void main(String[] args) {
-        daftarPengunjung("Ali", "Budi", "Citra");
-        daftarPengunjung("Andi");
-        daftarPengunjung("Doni", "Eti", "Fahmi", "Galih");
-        String[] Tamu = {"Ali", "Budi", "Citra"};
-        daftarPengunjung(Tamu); 
+        daftarPengunjung(30, "Ali", "Budi", "Citra");
+        daftarPengunjung(27,"Andi");
+        daftarPengunjung(19, "Doni", "Eti", "Fahmi", "Galih");
+        // String[] Tamu = {"Ali", "Budi", "Citra"};
+        // daftarPengunjung(Tamu); 
     }
 }
