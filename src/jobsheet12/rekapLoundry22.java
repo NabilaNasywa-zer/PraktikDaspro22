@@ -74,10 +74,25 @@ public class rekapLoundry22 {
     }
 
     public static void main(String[] args) {
-        String[] layanan = { "Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express" };
-        int[] harga = { 6000, 8000, 5000, 12000 };
+        System.out.print("Masukkan jumlah layanan: ");
+        int jumlahLayanan = zer.nextInt();
+        System.out.print("Masukkan jumlah hari: ");
+        int jumlahHari = zer.nextInt();
+        zer.nextLine();
 
-        int[][] berat = inputData(layanan, 6);
+        String[] layanan = new String[jumlahLayanan];
+        int[] harga = new int[jumlahLayanan];
+
+        for (int i = 0; i < jumlahLayanan; i++) {
+            System.out.print("Nama layanan ke-" + (i + 1) + " : ");
+            layanan[i] = zer.nextLine();
+            System.out.print("Harga per kg " + " : ");
+            harga[i] = zer.nextInt();
+            zer.nextLine();
+        }
+
+        System.out.println();
+        int[][] berat = inputData(layanan, jumlahHari);
 
         System.out.println();
         tampilTabel(layanan, harga, berat);
