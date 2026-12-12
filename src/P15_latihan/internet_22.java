@@ -2,7 +2,7 @@ package P15_latihan;
 
 import java.util.Scanner;
 
-public class evaluasiKecepatanInternet22 {
+public class internet_22 {
     static double hitungRata (double total, int gagal) {
         double rata = 0;
         int jumlahBerhasil = 5 - gagal;

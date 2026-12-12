@@ -2,7 +2,7 @@ package P15_latihan;
 
 import java.util.Scanner;
 
-public class rekapNilaiMhs22 {
+public class nilaiMhs22 {
     static double hitungNilaiAkhir(double kuis, double uts, double uas, double rataTugas) {
         double nA = 0.35 * kuis + 0.15 * uts + 0.3 * uas + 0.2 * rataTugas;
         return nA;

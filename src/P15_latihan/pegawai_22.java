@@ -2,7 +2,7 @@ package P15_latihan;
 
 import java.util.Scanner;
 
-public class rekapJamKerja22 {
+public class pegawai_22 {
     static int cariJamTerbanyak(int[] jam) {
         int banyak = jam[0];
         for (int k = 1; k < jam.length; k++) {
